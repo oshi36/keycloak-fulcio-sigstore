@@ -110,7 +110,7 @@ to fix directly rather than a reason to avoid ttl.sh.
 ./04-verify.sh
 ./05-deploy-app.sh
 # open http://localhost:8081 to see the live signer-identity page
-
+echo '127.0.0.1 keycloak.keycloak.svc.cluster.local' | sudo tee -a /etc/hosts  -> Access Keycloak UI on browser
 # when you're done:
 ./06-destroy.sh
 ```
