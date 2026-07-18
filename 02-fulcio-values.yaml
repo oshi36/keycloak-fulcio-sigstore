@@ -1,0 +1,24 @@
+# Values for the STANDALONE sigstore/fulcio chart (not the sigstore/scaffold
+# umbrella chart — confirmed the hard way that scaffold's fulcio: section has no
+# OIDCIssuers override at all; it hardcodes a Kubernetes-service-account issuer
+# for its own CI/e2e testing purposes, with no way to point it at an external IdP).
+#
+# Schema confirmed directly against this chart via `helm show values sigstore/fulcio`:
+# - config.contents is the raw object serialized into Fulcio's config.json — matches
+#   the live ConfigMap structure we inspected: OIDCIssuers as a MAP keyed by the
+#   issuer URL string (not a list).
+# - server.args.certificateAuthority already defaults to "fileca" — no override needed.
+# - server.args.disable_ct_log defaults to false — set true since we're not running
+#   a CT log (see 00-README.md for why).
+
+config:
+  contents:
+    OIDCIssuers:
+      "http://keycloak.keycloak.svc.cluster.local:8080/realms/sigstore-demo":
+        IssuerURL: "http://keycloak.keycloak.svc.cluster.local:8080/realms/sigstore-demo"
+        ClientID: "cosign-cli"
+        Type: "email"
+
+server:
+  args:
+    disable_ct_log: true
